@@ -22,7 +22,6 @@ func GetKingMoves(cb *board.ChessBoard) []board.Move {
 			Target:        target,
 			SourcePiece:   colouredKing,
 			CapturedPiece: targetPiece,
-			Flags:         board.MoveFlags{},
 		})
 	}
 

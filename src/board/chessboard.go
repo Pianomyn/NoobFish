@@ -35,6 +35,8 @@ const (
 	NoPiece = 255
 )
 
+var AllPieces = []Piece{Pawn, Knight, Rook, Queen, King}
+
 const (
 	WhitePawn ColouredPiece = iota
 	WhiteKnight
