@@ -30,7 +30,7 @@ func buildChessBoardForEnPassant(context enPassantTestCase) *board.ChessBoard {
 	cb.Colours[board.Black] = cb.Pieces[board.Black][board.Pawn]
 	cb.Occupied = cb.Colours[board.White] | cb.Colours[board.Black]
 
-  for i := range cb.Mailbox {
+	for i := range cb.Mailbox {
 		cb.Mailbox[i] = board.NoColouredPiece
 	}
 
@@ -119,5 +119,59 @@ func TestEnPassant(t *testing.T) {
 				}
 			})
 	}
+
+}
+
+func TestDoublePush(t *testing.T) {
+	t.Run(
+		"TestPawnDoublePush", func(t *testing.T) {
+			cb := board.ChessBoard{
+				SideToMove: board.White,
+				CastlingRights: board.CastlingRights{
+					WhiteKingside:  true,
+					WhiteQueenside: true,
+					BlackKingside:  true,
+					BlackQueenside: true,
+				},
+				EnPassantSquare: board.NoSquare,
+			}
+
+			cb.Pieces[board.White][board.Pawn] = board.Bitboard(0).Set(board.B2)
+			cb.Pieces[board.Black][board.Pawn] = board.Bitboard(0).Set(board.B7)
+			cb.Mailbox[board.B2] = board.WhitePawn
+			cb.Mailbox[board.B7] = board.BlackPawn
+			cb.Colours[board.White] = board.Bitboard(0).Set(board.B2)
+			cb.Colours[board.Black] = board.Bitboard(0).Set(board.B7)
+
+			whiteMoves := GetPawnMoves(&cb)
+
+			if len(whiteMoves) != 2 {
+				t.Errorf("Expected 2 valid moves for white. Got %v.", len(whiteMoves))
+			}
+			if whiteMoves[0].DoublePush && whiteMoves[1].DoublePush {
+				t.Errorf("Both white moves were marked as a double push.")
+			}
+			if !whiteMoves[0].DoublePush && !whiteMoves[1].DoublePush {
+				t.Errorf("Neither white moves were marked as a double push.")
+			}
+
+			cb.SideToMove = board.GetOtherSide(cb.SideToMove)
+
+			blackMoves := GetPawnMoves(&cb)
+
+			if len(blackMoves) != 2 {
+				for i := range blackMoves {
+					t.Errorf("%v %v %v", blackMoves[i].Source, blackMoves[i].Target, blackMoves[i].Promotion)
+				}
+				t.Errorf("Expected 2 valid moves for black. Got %v.", len(blackMoves))
+			}
+			if whiteMoves[0].DoublePush && whiteMoves[1].DoublePush {
+				t.Errorf("Both black moves were marked as a double push.")
+			}
+			if !whiteMoves[0].DoublePush && !whiteMoves[1].DoublePush {
+				t.Errorf("Neither black moves were marked as a double push.")
+			}
+
+		})
 
 }

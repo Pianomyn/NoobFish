@@ -23,8 +23,9 @@ func GetPawnMoves(cb *board.ChessBoard) []board.Move {
 			target := board.GetNextPieceSquare(&targets)
 
 			// Promotion
-			if (cb.SideToMove == board.White && (board.Rank8Mask&board.Bitboard(target)) != 0) ||
-				(cb.SideToMove == board.Black && (board.Rank1Mask&board.Bitboard(target) != 0)) {
+			targetBB := board.Bitboard(1) << target
+			if (cb.SideToMove == board.White && board.Rank8Mask&targetBB << target != 0) ||
+				(cb.SideToMove == board.Black && board.Rank1Mask&targetBB << target != 0) {
 				for _, promotionPiece := range board.AllPieces {
 					moves = append(moves, board.Move{
 						Source:        source,
