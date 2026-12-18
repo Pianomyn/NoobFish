@@ -67,6 +67,7 @@ func GetPawnMoves(cb *board.ChessBoard) []board.Move {
 					SourcePiece:   cb.Mailbox[source],
 					CapturedPiece: cb.Mailbox[capturedPieceSquare],
 					EnPassant:     true,
+					EnPassantCaptureSquare: capturedPieceSquare,
 				})
 
 			}

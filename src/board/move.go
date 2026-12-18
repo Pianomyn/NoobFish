@@ -6,10 +6,12 @@ type Move struct {
 	SourcePiece   ColouredPiece
 	CapturedPiece ColouredPiece
 
-	PromotionTo   Piece
-	DoublePush    bool
-	EnPassant     bool
-	CastleKing    bool
-	CastleQueen   bool
-	Promotion     bool
+	PromotionTo Piece
+	DoublePush  bool
+	CastleKing  bool
+	CastleQueen bool
+	Promotion   bool
+	EnPassant   bool
+
+	EnPassantCaptureSquare Square
 }
